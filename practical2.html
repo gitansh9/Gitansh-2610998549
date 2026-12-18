@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 2: Basic Blog Webpage using Semantic HTML - HTML Practical File by Gitansh Chopra">
+  <title>Practical 2: Basic Blog Webpage using Semantic HTML</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a class="btn btn-light" href="index.html">&larr; Back to Home</a>
+      <span class="who">Gitansh Chopra &middot; Roll No. 2610998549</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="tag">Practical 2 &middot; Lab 3–6 &middot; CO2</span>
+      <h1>Basic Blog Webpage using Semantic HTML</h1>
+    </div>
+
+    <section class="panel">
+      <h2>Aim / Requirements</h2>
+      <ul>
+        <li>Create a basic blog webpage that includes a header, paragraph text, and both ordered and unordered lists.</li>
+        <li>Insert an image and add hyperlinks, including both internal (within the same website) and external (to other websites) links.</li>
+        <li>Structure the blog content using semantic HTML tags such as &lt;header&gt;, &lt;main&gt;, and &lt;footer&gt; for better readability and SEO.</li>
+      </ul>
+    </section>
+    
+    <div class="actions">
+      <a class="btn" href="programs/practical2/blog.html" target="_blank" rel="noopener">&#9654; Run Output</a>
+    </div>
+    <p>Copy every file below into one folder, keeping the file names, and open the main file in a browser.</p>
+
+    <div class="file-title">
+      <h2><code>blog.html</code> &ndash; Main program</h2>
+      <button class="btn btn-outline" type="button" data-copy="code1">Copy code</button>
+    </div>
+    <div class="code-wrap" id="code1" data-lang="html">
+      <pre class="gutter" aria-hidden="true"></pre>
+      <pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="A basic blog page built with semantic HTML5 tags, lists, an image and hyperlinks."&gt;
+  &lt;title&gt;My Web Development Blog&lt;/title&gt;
+  &lt;style&gt;
+    body    { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 0 16px; color: #222; }
+    header, footer { background: #1e3a5f; color: #fff; padding: 16px; text-align: center; }
+    header a, footer a { color: #ffd37a; margin: 0 8px; }
+    img     { max-width: 100%; height: auto; }
+    aside   { background: #f1f4f9; border-left: 4px solid #c8962e; padding: 8px 16px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- Header: site title and navigation --&gt;
+  &lt;header&gt;
+    &lt;h1&gt;My Web Development Blog&lt;/h1&gt;
+    &lt;p&gt;Notes from my journey into HTML, CSS and JavaScript&lt;/p&gt;
+    &lt;nav&gt;
+      &lt;!-- Internal links (same website) --&gt;
+      &lt;a href="#latest-post"&gt;Latest Post&lt;/a&gt;
+      &lt;a href="#topics"&gt;Topics&lt;/a&gt;
+      &lt;a href="about.html"&gt;About Me&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;!-- Main: the primary content of the page --&gt;
+  &lt;main&gt;
+    &lt;article id="latest-post"&gt;
+      &lt;h2&gt;Getting Started with HTML&lt;/h2&gt;
+      &lt;p&gt;&lt;small&gt;Posted on 18 December 2026 by Gitansh Chopra&lt;/small&gt;&lt;/p&gt;
+
+      &lt;img src="images/blog-banner.svg" alt="Illustration of a web page layout with a header, content area and footer" width="720" height="240"&gt;
+
+      &lt;p&gt;
+        HTML (HyperText Markup Language) is the standard language used to create web pages.
+        It describes the structure of a page using elements, and every browser understands it.
+        In this post we build a small page step by step.
+      &lt;/p&gt;
+
+      &lt;h3&gt;Steps to Create Your First Web Page&lt;/h3&gt;
+      &lt;!-- Ordered list --&gt;
+      &lt;ol&gt;
+        &lt;li&gt;Open a text editor such as VS Code or Notepad.&lt;/li&gt;
+        &lt;li&gt;Create a new file and save it as &lt;code&gt;index.html&lt;/code&gt;.&lt;/li&gt;
+        &lt;li&gt;Type the basic HTML5 structure.&lt;/li&gt;
+        &lt;li&gt;Add headings, paragraphs and lists.&lt;/li&gt;
+        &lt;li&gt;Open the file in a web browser to see the result.&lt;/li&gt;
+      &lt;/ol&gt;
+
+      &lt;h3&gt;Tags Every Beginner Should Know&lt;/h3&gt;
+      &lt;!-- Unordered list --&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;code&gt;&amp;lt;h1&amp;gt;&lt;/code&gt; to &lt;code&gt;&amp;lt;h6&amp;gt;&lt;/code&gt; &amp;ndash; headings&lt;/li&gt;
+        &lt;li&gt;&lt;code&gt;&amp;lt;p&amp;gt;&lt;/code&gt; &amp;ndash; paragraphs of text&lt;/li&gt;
+        &lt;li&gt;&lt;code&gt;&amp;lt;a&amp;gt;&lt;/code&gt; &amp;ndash; hyperlinks&lt;/li&gt;
+        &lt;li&gt;&lt;code&gt;&amp;lt;img&amp;gt;&lt;/code&gt; &amp;ndash; images&lt;/li&gt;
+        &lt;li&gt;&lt;code&gt;&amp;lt;ul&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;ol&amp;gt;&lt;/code&gt; and &lt;code&gt;&amp;lt;li&amp;gt;&lt;/code&gt; &amp;ndash; lists&lt;/li&gt;
+      &lt;/ul&gt;
+
+      &lt;p&gt;
+        Want to learn more? Read the
+        &lt;!-- External link (another website) --&gt;
+        &lt;a href="https://developer.mozilla.org/en-US/docs/Learn/HTML" target="_blank" rel="noopener noreferrer"&gt;HTML guide on MDN Web Docs&lt;/a&gt;.
+      &lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;section id="topics"&gt;
+      &lt;h2&gt;Topics I Will Cover Next&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Styling pages with CSS&lt;/li&gt;
+        &lt;li&gt;Building forms and tables&lt;/li&gt;
+        &lt;li&gt;Making layouts responsive&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p&gt;&lt;a href="#latest-post"&gt;Back to the latest post&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;aside&gt;
+      &lt;p&gt;&lt;strong&gt;Tip:&lt;/strong&gt; Semantic tags such as &lt;code&gt;&amp;lt;header&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;main&amp;gt;&lt;/code&gt; and &lt;code&gt;&amp;lt;footer&amp;gt;&lt;/code&gt; make a page easier to read and better for search engines.&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;!-- Footer: closing information and links --&gt;
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 My Web Development Blog&lt;/p&gt;
+    &lt;p&gt;
+      &lt;a href="about.html"&gt;About Me&lt;/a&gt;
+      &lt;a href="https://www.w3.org/" target="_blank" rel="noopener noreferrer"&gt;W3C&lt;/a&gt;
+    &lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+    <div class="file-title">
+      <h2><code>about.html</code> &ndash; Second page (target of the internal link)</h2>
+      <button class="btn btn-outline" type="button" data-copy="code2">Copy code</button>
+    </div>
+    <div class="code-wrap" id="code2" data-lang="html">
+      <pre class="gutter" aria-hidden="true"></pre>
+      <pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;About Me - My Web Development Blog&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 0 16px; color: #222; }
+    header, footer { background: #1e3a5f; color: #fff; padding: 16px; text-align: center; }
+    a { color: #1e3a5f; }
+    header a, footer a { color: #ffd37a; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;About Me&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;p&gt;Hello! I am Gitansh Chopra, a student learning web development. This blog records what I learn in my HTML practicals.&lt;/p&gt;
+    &lt;!-- Internal link back to the blog page --&gt;
+    &lt;p&gt;&lt;a href="blog.html"&gt;&amp;larr; Back to the blog&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 My Web Development Blog&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+    <div class="file-title">
+      <h2><code>images/blog-banner.svg</code> &ndash; Image used in the blog</h2>
+      <button class="btn btn-outline" type="button" data-copy="code3">Copy code</button>
+    </div>
+    <div class="code-wrap" id="code3" data-lang="html">
+      <pre class="gutter" aria-hidden="true"></pre>
+      <pre class="code"><code>&lt;svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240"&gt;
+  &lt;rect width="720" height="240" rx="12" fill="#eef2f8"/&gt;
+  &lt;rect x="60" y="24" width="600" height="192" rx="8" fill="#ffffff" stroke="#1e3a5f" stroke-width="3"/&gt;
+  &lt;rect x="60" y="24" width="600" height="40" rx="8" fill="#1e3a5f"/&gt;
+  &lt;text x="360" y="50" font-family="Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle"&gt;header&lt;/text&gt;
+  &lt;rect x="84" y="80" width="380" height="92" rx="4" fill="#dbe6f5"/&gt;
+  &lt;text x="274" y="132" font-family="Arial, sans-serif" font-size="18" fill="#1e3a5f" text-anchor="middle"&gt;main&lt;/text&gt;
+  &lt;rect x="480" y="80" width="156" height="92" rx="4" fill="#fbeccb"/&gt;
+  &lt;text x="558" y="132" font-family="Arial, sans-serif" font-size="18" fill="#8a6414" text-anchor="middle"&gt;aside&lt;/text&gt;
+  &lt;rect x="84" y="184" width="552" height="22" rx="4" fill="#1e3a5f"/&gt;
+  &lt;text x="360" y="200" font-family="Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle"&gt;footer&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+    </div>
+
+    <nav class="pager" aria-label="Practical navigation">
+      <span></span>
+      <a class="btn" href="index.html">Back to Home</a>
+      <a class="btn btn-outline" href="practical3.html">Practical 3 &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">Gitansh Chopra &middot; Roll No. 2610998549 &middot; HTML Practical File</footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

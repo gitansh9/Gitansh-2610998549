@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 6: Responsive Navigation Bar using Flexbox and Media Queries - HTML Practical File by Gitansh Chopra">
+  <title>Practical 6: Responsive Navigation Bar using Flexbox and Media Queries</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a class="btn btn-light" href="index.html">&larr; Back to Home</a>
+      <span class="who">Gitansh Chopra &middot; Roll No. 2610998549</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="tag">Practical 6 &middot; Lab 17–20 &middot; CO3</span>
+      <h1>Responsive Navigation Bar using Flexbox and Media Queries</h1>
+    </div>
+
+    <section class="panel">
+      <h2>Aim / Requirements</h2>
+      <ul>
+        <li>Design a responsive navigation bar using Flexbox properties such as justify-content and align-items.</li>
+        <li>Implement media queries to ensure the layout adapts correctly on different screen sizes like mobile and desktop.</li>
+        <li>Apply responsive design techniques using properties like min-width, max-width, and include the viewport meta tag for mobile optimization.</li>
+      </ul>
+    </section>
+    
+    <div class="actions">
+      <a class="btn" href="programs/practical6/index.html" target="_blank" rel="noopener">&#9654; Run Output</a>
+    </div>
+    <p>Copy the code into a file named <code>index.html</code> and open it in a browser to run it.</p>
+
+    <div class="file-title">
+      <h2><code>index.html</code> &ndash; Main program</h2>
+      <button class="btn btn-outline" type="button" data-copy="code1">Copy code</button>
+    </div>
+    <div class="code-wrap" id="code1" data-lang="html">
+      <pre class="gutter" aria-hidden="true"></pre>
+      <pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;!-- Viewport meta tag: essential for responsive design on mobile devices --&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Responsive Navigation Bar&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6fa;
+      color: #222;
+    }
+
+    /* ---------- Container: min-width / max-width ---------- */
+    .container {
+      width: 92%;          /* flexible width            */
+      max-width: 1100px;   /* never wider than 1100px   */
+      min-width: 280px;    /* never narrower than 280px */
+      margin: 0 auto;
+    }
+
+    /* ---------- Navigation bar (Flexbox) ---------- */
+    .site-header { background-color: #1e3a5f; }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;   /* brand on the left, links on the right */
+      align-items: center;              /* vertically centred                    */
+      flex-wrap: wrap;
+      padding: 14px 0;
+    }
+
+    .brand { color: #ffd37a; font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+
+    .nav-links {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a { color: #ffffff; text-decoration: none; padding: 6px 4px; border-bottom: 2px solid transparent; }
+    .nav-links a:hover { border-bottom-color: #ffd37a; }
+
+    .menu-toggle {
+      display: none;                    /* hidden on large screens */
+      background: none;
+      border: 1px solid #ffffff;
+      color: #ffffff;
+      font-size: 1.4rem;
+      padding: 2px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* ---------- Page content ---------- */
+    .hero { text-align: center; padding: 40px 0 20px; }
+    .hero h1 { margin: 0 0 8px; color: #1e3a5f; font-size: 2.4rem; }
+
+    .screen-label { text-align: center; font-weight: bold; color: #8a6414; }
+    .screen-label::after { content: "Current layout: Desktop (1024px and above)"; }
+
+    .cards { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 0 40px; }
+    .card {
+      flex: 1 1 250px;                  /* grow, shrink, base width */
+      background: #ffffff;
+      border: 1px solid #d0d7e2;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .card h2 { margin-top: 0; color: #1e3a5f; }
+
+    footer { background: #1e3a5f; color: #ffffff; text-align: center; padding: 14px; }
+
+    /* ---------- Media query: tablets (769px to 1023px) ---------- */
+    @media (min-width: 769px) and (max-width: 1023px) {
+      .hero h1 { font-size: 2rem; }
+      .nav-links { gap: 14px; }
+      .screen-label::after { content: "Current layout: Tablet (769px to 1023px)"; }
+    }
+
+    /* ---------- Media query: mobiles (768px and below) ---------- */
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        display: none;                  /* collapsed until the button is pressed */
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 4px;
+        padding-top: 10px;
+      }
+      .nav-links.open { display: flex; }
+
+      .hero h1 { font-size: 1.6rem; }
+      .cards { flex-direction: column; }
+      .screen-label::after { content: "Current layout: Mobile (768px and below)"; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header class="site-header"&gt;
+    &lt;div class="container navbar"&gt;
+      &lt;a class="brand" href="#home"&gt;MySite&lt;/a&gt;
+
+      &lt;button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false"&gt;&amp;#9776;&lt;/button&gt;
+
+      &lt;ul class="nav-links" id="nav-links"&gt;
+        &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container" id="home"&gt;
+    &lt;section class="hero"&gt;
+      &lt;h1&gt;Responsive Layout with Flexbox&lt;/h1&gt;
+      &lt;p&gt;Resize the browser window to see the navigation bar and cards adapt.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;p class="screen-label"&gt;&lt;/p&gt;
+
+    &lt;section class="cards" id="services"&gt;
+      &lt;article class="card" id="about"&gt;
+        &lt;h2&gt;About&lt;/h2&gt;
+        &lt;p&gt;The navigation bar uses &lt;code&gt;justify-content&lt;/code&gt; and &lt;code&gt;align-items&lt;/code&gt; to place items.&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="card"&gt;
+        &lt;h2&gt;Services&lt;/h2&gt;
+        &lt;p&gt;Cards use &lt;code&gt;flex: 1 1 250px&lt;/code&gt; so they wrap and share the width equally.&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="card" id="contact"&gt;
+        &lt;h2&gt;Contact&lt;/h2&gt;
+        &lt;p&gt;Media queries change the layout at 768px and 1024px breakpoints.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Responsive Design Practical&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;script&gt;
+    // Open / close the menu on small screens
+    var toggle = document.getElementById("menu-toggle");
+    var links = document.getElementById("nav-links");
+
+    toggle.addEventListener("click", function () {
+      var isOpen = links.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", isOpen);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <nav class="pager" aria-label="Practical navigation">
+      <a class="btn btn-outline" href="practical5.html">&larr; Practical 5</a>
+      <a class="btn" href="index.html">Back to Home</a>
+      <a class="btn btn-outline" href="practical7.html">Practical 7 &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">Gitansh Chopra &middot; Roll No. 2610998549 &middot; HTML Practical File</footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

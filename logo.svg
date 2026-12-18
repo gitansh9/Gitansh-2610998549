@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="College logo">
+  <circle cx="32" cy="32" r="30" fill="#ffffff" stroke="#c8962e" stroke-width="3"/>
+  <path d="M32 14 8 26l24 12 24-12z" fill="#1e3a5f"/>
+  <path d="M18 33v9c0 4 6 8 14 8s14-4 14-8v-9l-14 7z" fill="#1e3a5f"/>
+  <rect x="53" y="26" width="2.5" height="16" fill="#c8962e"/>
+</svg>

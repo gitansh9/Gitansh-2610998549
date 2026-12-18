@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 5: CSS Text Formatting, Box Model and Units - HTML Practical File by Gitansh Chopra">
+  <title>Practical 5: CSS Text Formatting, Box Model and Units</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a class="btn btn-light" href="index.html">&larr; Back to Home</a>
+      <span class="who">Gitansh Chopra &middot; Roll No. 2610998549</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="tag">Practical 5 &middot; Lab 13–16 &middot; CO3</span>
+      <h1>CSS Text Formatting, Box Model and Units</h1>
+    </div>
+
+    <section class="panel">
+      <h2>Aim / Requirements</h2>
+      <ul>
+        <li>Use CSS to apply text formatting, background colors, borders, padding, and margins to different webpage elements.</li>
+        <li>Illustrate the CSS box model by styling elements with borders and adjusting their spacing properties.</li>
+        <li>Implement a variety of CSS units such as em, rem, %, and px to observe how different units impact design.</li>
+      </ul>
+    </section>
+    
+    <div class="actions">
+      <a class="btn" href="programs/practical5/index.html" target="_blank" rel="noopener">&#9654; Run Output</a>
+    </div>
+    <p>Copy the code into a file named <code>index.html</code> and open it in a browser to run it.</p>
+
+    <div class="file-title">
+      <h2><code>index.html</code> &ndash; Main program</h2>
+      <button class="btn btn-outline" type="button" data-copy="code1">Copy code</button>
+    </div>
+    <div class="code-wrap" id="code1" data-lang="html">
+      <pre class="gutter" aria-hidden="true"></pre>
+      <pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;CSS Text, Box Model and Units&lt;/title&gt;
+  &lt;style&gt;
+    /* ---------- Base ---------- */
+    html { font-size: 16px; }                 /* 1rem = 16px */
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #f4f6fa;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { color: #1e3a5f; text-align: center; }
+    section {
+      background-color: #ffffff;
+      border: 1px solid #d0d7e2;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 0 auto 24px;
+      max-width: 860px;
+    }
+    h2 { color: #1e3a5f; margin-top: 0; border-bottom: 2px solid #c8962e; padding-bottom: 6px; }
+
+    /* ---------- 1. Text formatting ---------- */
+    .text-demo p      { margin: 8px 0; }
+    .t-heading        { font-family: Arial, sans-serif; font-size: 28px; font-weight: bold; text-transform: uppercase; letter-spacing: 3px; color: #1e3a5f; }
+    .t-italic         { font-style: italic; color: #8a6414; }
+    .t-underline      { text-decoration: underline; text-decoration-color: #c8962e; text-underline-offset: 4px; }
+    .t-spaced         { line-height: 2; word-spacing: 6px; text-align: justify; }
+    .t-shadow         { font-size: 26px; font-weight: bold; color: #1e3a5f; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35); }
+    .t-center         { text-align: center; }
+
+    /* ---------- 2. Background, border, padding, margin ---------- */
+    .style-box {
+      display: inline-block;
+      width: 180px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+    .box-a { background-color: #dbe6f5; border: 3px solid #1e3a5f;           padding: 20px; margin: 10px; }
+    .box-b { background-color: #fbeccb; border: 3px dashed #c8962e;          padding: 10px 30px; margin: 10px 20px; border-radius: 12px; }
+    .box-c { background-color: #d9f2e3; border-left: 10px solid #146c43;     padding: 25px 10px; margin: 10px 0; }
+
+    /* ---------- 3. Box model ---------- */
+    .box-model {
+      width: 300px;
+      padding: 20px;
+      border: 10px solid #1e3a5f;
+      margin: 20px;
+      background-color: #dbe6f5;
+      font-family: Arial, sans-serif;
+    }
+    .content-box { box-sizing: content-box; }   /* width = content only (default) */
+    .border-box  { box-sizing: border-box; }    /* width = content + padding + border */
+    .result      { font-family: monospace; background: #f1f4f9; padding: 8px; border-radius: 4px; }
+
+    /* ---------- 4. CSS units ---------- */
+    .units-parent { font-size: 20px; background: #f1f4f9; padding: 12px; border-radius: 6px; font-family: Arial, sans-serif; }
+    .unit-px      { font-size: 20px; }          /* fixed size */
+    .unit-em      { font-size: 2em; }           /* 2 x parent font-size = 40px */
+    .unit-rem     { font-size: 2rem; }          /* 2 x root font-size   = 32px */
+    .unit-percent { font-size: 150%; }          /* 150% of parent       = 30px */
+    .width-demo   { background: #c8962e; color: #fff; padding: 6px; margin: 6px 0; }
+    .w-px         { width: 300px; }
+    .w-percent    { width: 50%; }
+    .w-rem        { width: 20rem; }
+    .w-em         { width: 15em; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;CSS Text Formatting, Box Model and Units&lt;/h1&gt;
+
+  &lt;!-- 1 --&gt;
+  &lt;section class="text-demo"&gt;
+    &lt;h2&gt;1. Text Formatting&lt;/h2&gt;
+    &lt;p class="t-heading"&gt;Styled Heading Text&lt;/p&gt;
+    &lt;p class="t-italic"&gt;Italic text in a custom colour using font-style.&lt;/p&gt;
+    &lt;p class="t-underline"&gt;Underlined text with a coloured underline.&lt;/p&gt;
+    &lt;p class="t-spaced"&gt;Justified text with increased line height and word spacing makes long paragraphs easier to read. CSS gives full control over how text looks on a page.&lt;/p&gt;
+    &lt;p class="t-shadow"&gt;Text with a shadow&lt;/p&gt;
+    &lt;p class="t-center"&gt;Centre aligned text&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;!-- 2 --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;2. Background Colours, Borders, Padding and Margins&lt;/h2&gt;
+    &lt;div class="style-box box-a"&gt;Solid border&lt;br&gt;Padding 20px&lt;br&gt;Margin 10px&lt;/div&gt;
+    &lt;div class="style-box box-b"&gt;Dashed border&lt;br&gt;Rounded corners&lt;br&gt;Wider side margin&lt;/div&gt;
+    &lt;div class="style-box box-c"&gt;Left border only&lt;br&gt;Tall padding&lt;br&gt;No side margin&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- 3 --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;3. The CSS Box Model&lt;/h2&gt;
+    &lt;p&gt;Both boxes below use &lt;code&gt;width: 300px; padding: 20px; border: 10px; margin: 20px;&lt;/code&gt;. Only &lt;code&gt;box-sizing&lt;/code&gt; is different.&lt;/p&gt;
+
+    &lt;div class="box-model content-box" id="box1"&gt;box-sizing: content-box&lt;/div&gt;
+    &lt;p class="result" id="result1"&gt;&lt;/p&gt;
+
+    &lt;div class="box-model border-box" id="box2"&gt;box-sizing: border-box&lt;/div&gt;
+    &lt;p class="result" id="result2"&gt;&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;!-- 4 --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;4. CSS Units: px, em, rem and %&lt;/h2&gt;
+    &lt;div class="units-parent"&gt;
+      Parent font-size: 20px
+      &lt;div class="unit-px"      id="u1"&gt;px: font-size 20px&lt;/div&gt;
+      &lt;div class="unit-em"      id="u2"&gt;em: font-size 2em&lt;/div&gt;
+      &lt;div class="unit-rem"     id="u3"&gt;rem: font-size 2rem&lt;/div&gt;
+      &lt;div class="unit-percent" id="u4"&gt;%: font-size 150%&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="result" id="unit-result"&gt;&lt;/p&gt;
+
+    &lt;div class="width-demo w-px"&gt;width: 300px (fixed)&lt;/div&gt;
+    &lt;div class="width-demo w-percent"&gt;width: 50% (of the section)&lt;/div&gt;
+    &lt;div class="width-demo w-rem"&gt;width: 20rem (root font-size based)&lt;/div&gt;
+    &lt;div class="width-demo w-em"&gt;width: 15em (own font-size based)&lt;/div&gt;
+    &lt;p&gt;Resize the browser window: the px and rem widths stay constant, the % width changes.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;script&gt;
+    // Show the real rendered sizes so the box model can be observed
+    function show(id, outId) {
+      var el = document.getElementById(id);
+      var s = getComputedStyle(el);
+      document.getElementById(outId).textContent =
+        "width: " + s.width + " | total visible width (offsetWidth): " + el.offsetWidth + "px";
+    }
+    show("box1", "result1");   // 300 + 40 padding + 20 border = 360px
+    show("box2", "result2");   // 300px in total
+
+    var out = [];
+    ["u1", "u2", "u3", "u4"].forEach(function (id) {
+      out.push(id.replace("u", "unit ") + " = " + getComputedStyle(document.getElementById(id)).fontSize);
+    });
+    document.getElementById("unit-result").textContent = "Computed font sizes: " + out.join(" | ");
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <nav class="pager" aria-label="Practical navigation">
+      <a class="btn btn-outline" href="practical4.html">&larr; Practical 4</a>
+      <a class="btn" href="index.html">Back to Home</a>
+      <a class="btn btn-outline" href="practical6.html">Practical 6 &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">Gitansh Chopra &middot; Roll No. 2610998549 &middot; HTML Practical File</footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

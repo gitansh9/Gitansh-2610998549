@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 7: Hover Effects, Pseudo-elements and CSS Animation - HTML Practical File by Gitansh Chopra">
+  <title>Practical 7: Hover Effects, Pseudo-elements and CSS Animation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a class="btn btn-light" href="index.html">&larr; Back to Home</a>
+      <span class="who">Gitansh Chopra &middot; Roll No. 2610998549</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="tag">Practical 7 &middot; Lab 21–26 &middot; CO4</span>
+      <h1>Hover Effects, Pseudo-elements and CSS Animation</h1>
+    </div>
+
+    <section class="panel">
+      <h2>Aim / Requirements</h2>
+      <ul>
+        <li>Create interactive hover effects using pseudo-classes like :hover and :active on various elements.</li>
+        <li>Use pseudo-elements ::before and ::after to insert decorative or functional content without modifying HTML.</li>
+        <li>Develop a simple CSS animation (e.g., fading in/out an image or transforming a button on hover).</li>
+      </ul>
+    </section>
+    
+    <div class="actions">
+      <a class="btn" href="programs/practical7/index.html" target="_blank" rel="noopener">&#9654; Run Output</a>
+    </div>
+    <p>Copy the code into a file named <code>index.html</code> and open it in a browser to run it.</p>
+
+    <div class="file-title">
+      <h2><code>index.html</code> &ndash; Main program</h2>
+      <button class="btn btn-outline" type="button" data-copy="code1">Copy code</button>
+    </div>
+    <div class="code-wrap" id="code1" data-lang="html">
+      <pre class="gutter" aria-hidden="true"></pre>
+      <pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Hover Effects, Pseudo-elements and Animation&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6fa;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 { text-align: center; color: #1e3a5f; }
+    section {
+      background: #ffffff;
+      border: 1px solid #d0d7e2;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 0 auto 24px;
+      max-width: 860px;
+    }
+    h2 { color: #1e3a5f; margin-top: 0; }
+
+    /* ===== 1. PSEUDO-CLASSES: :hover, :active, :focus ===== */
+    .btn {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border: 0;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    }
+    .btn:hover  { background-color: #c8962e; transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25); }
+    .btn:active { background-color: #8a6414; transform: translateY(0) scale(0.95); box-shadow: none; }
+    .btn:focus  { outline: 3px solid #93b4e0; outline-offset: 2px; }
+
+    .menu a { display: inline-block; padding: 8px 14px; margin-right: 6px; color: #1e3a5f; text-decoration: none; border-radius: 4px; transition: background-color 0.3s, color 0.3s; }
+    .menu a:hover  { background-color: #1e3a5f; color: #ffffff; }
+    .menu a:active { background-color: #c8962e; }
+
+    .list-hover li { padding: 6px 10px; border-radius: 4px; transition: background-color 0.3s, padding-left 0.3s; }
+    .list-hover li:hover { background-color: #fbeccb; padding-left: 22px; }
+
+    /* ===== 2. PSEUDO-ELEMENTS: ::before and ::after ===== */
+    .quote { font-style: italic; font-size: 1.2rem; color: #1e3a5f; }
+    .quote::before { content: "\201C"; font-size: 2rem; color: #c8962e; }   /* opening quote mark */
+    .quote::after  { content: "\201D"; font-size: 2rem; color: #c8962e; }   /* closing quote mark */
+
+    .new-item::after {
+      content: "NEW";
+      background-color: #dc3545;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 10px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .checklist { list-style: none; padding-left: 0; }
+    .checklist li::before { content: "\2714"; color: #146c43; margin-right: 10px; }   /* tick mark */
+
+    .fancy-link { position: relative; color: #1e3a5f; text-decoration: none; font-weight: bold; }
+    .fancy-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 3px;
+      background-color: #c8962e;
+      transition: width 0.4s;
+    }
+    .fancy-link:hover::after { width: 100%; }    /* underline grows on hover */
+
+    /* ===== 3. CSS ANIMATIONS ===== */
+    /* a) Image fading in and out */
+    @keyframes fade {
+      0%   { opacity: 0; }
+      50%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .fade-image { display: block; margin: 0 auto 10px; animation: fade 4s ease-in-out infinite; }
+    .fade-image:hover { animation-play-state: paused; }   /* pause while hovering */
+
+    /* b) Heading sliding in once when the page loads */
+    @keyframes slide-in {
+      from { transform: translateX(-80px); opacity: 0; }
+      to   { transform: translateX(0);     opacity: 1; }
+    }
+    .slide-text { animation: slide-in 1.2s ease-out; }
+
+    /* c) Button that transforms on hover (rotate + grow) */
+    .spin-btn { background: #146c43; color: #fff; border: 0; padding: 12px 24px; border-radius: 6px; font-size: 1rem; cursor: pointer; transition: transform 0.5s, border-radius 0.5s; }
+    .spin-btn:hover { transform: rotate(360deg) scale(1.2); border-radius: 30px; }
+
+    /* d) Pulsing button */
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(200, 150, 46, 0.7); }
+      70%  { box-shadow: 0 0 0 16px rgba(200, 150, 46, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(200, 150, 46, 0); }
+    }
+    .pulse-btn { background: #c8962e; color: #fff; border: 0; padding: 12px 24px; border-radius: 6px; font-size: 1rem; animation: pulse 1.6s infinite; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 class="slide-text"&gt;Hover Effects, Pseudo-elements and Animation&lt;/h1&gt;
+
+  &lt;!-- 1 --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;1. Hover and Active Pseudo-classes&lt;/h2&gt;
+    &lt;p&gt;&lt;button class="btn"&gt;Hover or click me&lt;/button&gt;&lt;/p&gt;
+    &lt;nav class="menu"&gt;
+      &lt;a href="#"&gt;Home&lt;/a&gt;&lt;a href="#"&gt;Courses&lt;/a&gt;&lt;a href="#"&gt;Gallery&lt;/a&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;ul class="list-hover"&gt;
+      &lt;li&gt;Move the mouse over this list item&lt;/li&gt;
+      &lt;li&gt;The background changes and the text slides&lt;/li&gt;
+      &lt;li&gt;This is done with &lt;code&gt;li:hover&lt;/code&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+
+  &lt;!-- 2 --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;2. Pseudo-elements ::before and ::after&lt;/h2&gt;
+    &lt;p class="quote"&gt;Design is not just what it looks like, design is how it works&lt;/p&gt;
+    &lt;p class="new-item"&gt;Latest tutorial on CSS&lt;/p&gt;
+    &lt;ul class="checklist"&gt;
+      &lt;li&gt;Tick marks added with ::before&lt;/li&gt;
+      &lt;li&gt;Badges added with ::after&lt;/li&gt;
+      &lt;li&gt;No extra HTML needed&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p&gt;&lt;a href="#" class="fancy-link"&gt;Hover to see the animated underline&lt;/a&gt;&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;!-- 3 --&gt;
+  &lt;section&gt;
+    &lt;h2&gt;3. CSS Animation&lt;/h2&gt;
+
+    &lt;!-- Inline SVG image that fades in and out --&gt;
+    &lt;svg class="fade-image" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Sun illustration"&gt;
+      &lt;circle cx="80" cy="80" r="40" fill="#c8962e"/&gt;
+      &lt;g stroke="#c8962e" stroke-width="6" stroke-linecap="round"&gt;
+        &lt;line x1="80" y1="10" x2="80" y2="28"/&gt;&lt;line x1="80" y1="132" x2="80" y2="150"/&gt;
+        &lt;line x1="10" y1="80" x2="28" y2="80"/&gt;&lt;line x1="132" y1="80" x2="150" y2="80"/&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+    &lt;p style="text-align:center"&gt;The image above fades in and out. Hover over it to pause the animation.&lt;/p&gt;
+
+    &lt;p style="text-align:center"&gt;
+      &lt;button class="spin-btn"&gt;Hover: rotate and grow&lt;/button&gt;
+      &lt;button class="pulse-btn"&gt;Pulsing button&lt;/button&gt;
+    &lt;/p&gt;
+  &lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <nav class="pager" aria-label="Practical navigation">
+      <a class="btn btn-outline" href="practical6.html">&larr; Practical 6</a>
+      <a class="btn" href="index.html">Back to Home</a>
+      <a class="btn btn-outline" href="practical8.html">Practical 8 &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">Gitansh Chopra &middot; Roll No. 2610998549 &middot; HTML Practical File</footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

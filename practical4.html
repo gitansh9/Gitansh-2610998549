@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical 4: Internal and External CSS, Selectors and Specificity - HTML Practical File by Gitansh Chopra">
+  <title>Practical 4: Internal and External CSS, Selectors and Specificity</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a class="btn btn-light" href="index.html">&larr; Back to Home</a>
+      <span class="who">Gitansh Chopra &middot; Roll No. 2610998549</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="tag">Practical 4 &middot; Lab 11–12 &middot; CO3</span>
+      <h1>Internal and External CSS, Selectors and Specificity</h1>
+    </div>
+
+    <section class="panel">
+      <h2>Aim / Requirements</h2>
+      <ul>
+        <li>Apply internal and external CSS styles to format the blog page, demonstrating control over presentation.</li>
+        <li>Utilize class selectors, ID selectors, and element selectors to style specific components of the webpage.</li>
+        <li>Demonstrate CSS rule precedence and specificity by combining inline, internal, and external styles in one project.</li>
+      </ul>
+    </section>
+    
+    <div class="actions">
+      <a class="btn" href="programs/practical4/index.html" target="_blank" rel="noopener">&#9654; Run Output</a>
+    </div>
+    <p>Copy every file below into one folder, keeping the file names, and open the main file in a browser.</p>
+
+    <div class="file-title">
+      <h2><code>index.html</code> &ndash; HTML file (internal and inline CSS)</h2>
+      <button class="btn btn-outline" type="button" data-copy="code1">Copy code</button>
+    </div>
+    <div class="code-wrap" id="code1" data-lang="html">
+      <pre class="gutter" aria-hidden="true"></pre>
+      <pre class="code"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;CSS Selectors and Precedence&lt;/title&gt;
+
+  &lt;!-- 1. EXTERNAL CSS: linked from a separate file --&gt;
+  &lt;link rel="stylesheet" href="styles.css"&gt;
+
+  &lt;!-- 2. INTERNAL CSS: written inside the page (placed AFTER the link, so it wins when specificity is equal) --&gt;
+  &lt;style&gt;
+    h2 { color: teal; }                                  /* element selector, same specificity as external h2 */
+    .internal-note { color: purple; font-weight: bold; } /* class selector, stronger than external p */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;h1 id="page-title"&gt;CSS Precedence and Specificity&lt;/h1&gt;
+    &lt;p&gt;Internal, external and inline styles combined in one blog page&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;article class="card"&gt;
+      &lt;h2&gt;1. Element selector (external)&lt;/h2&gt;
+      &lt;p&gt;This paragraph has no class or id. The external rule &lt;code&gt;p { color: blue; }&lt;/code&gt; styles it.&lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+      &lt;h2&gt;2. Class selector (external)&lt;/h2&gt;
+      &lt;p class="highlight"&gt;The class rule &lt;code&gt;.highlight&lt;/code&gt; is stronger than the element rule &lt;code&gt;p&lt;/code&gt;, so this text is green on a yellow background.&lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+      &lt;h2&gt;3. ID selector (external)&lt;/h2&gt;
+      &lt;p class="highlight" id="unique"&gt;The ID rule &lt;code&gt;#unique&lt;/code&gt; beats the class rule, so this text is orange even though it also has the class &lt;code&gt;highlight&lt;/code&gt;.&lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+      &lt;h2&gt;4. Internal style beats external element rule&lt;/h2&gt;
+      &lt;p class="internal-note"&gt;The internal class rule &lt;code&gt;.internal-note&lt;/code&gt; is stronger than the external &lt;code&gt;p&lt;/code&gt; rule, so this text is purple and bold.&lt;/p&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card"&gt;
+      &lt;h2&gt;5. Inline style (highest priority)&lt;/h2&gt;
+      &lt;p class="highlight" id="inline-demo" style="color: red;"&gt;The ID rule &lt;code&gt;#inline-demo&lt;/code&gt; says orange, but the inline style &lt;code&gt;style="color: red;"&lt;/code&gt; beats the ID, class and element rules, so this text is red.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+
+  &lt;section class="card"&gt;
+    &lt;h2&gt;Specificity Order&lt;/h2&gt;
+    &lt;p class="note"&gt;The headings above are teal: the external file says &lt;code&gt;h2 { color: navy; }&lt;/code&gt; and the internal block says &lt;code&gt;h2 { color: teal; }&lt;/code&gt;. Both have equal specificity, so the rule that comes later (internal) wins.&lt;/p&gt;
+    &lt;ol&gt;
+      &lt;li&gt;Inline style (highest)&lt;/li&gt;
+      &lt;li&gt;ID selector (&lt;code&gt;#id&lt;/code&gt;)&lt;/li&gt;
+      &lt;li&gt;Class selector (&lt;code&gt;.class&lt;/code&gt;)&lt;/li&gt;
+      &lt;li&gt;Element selector (&lt;code&gt;p&lt;/code&gt;, &lt;code&gt;h2&lt;/code&gt;) (lowest)&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/section&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+    <div class="file-title">
+      <h2><code>styles.css</code> &ndash; External CSS file</h2>
+      <button class="btn btn-outline" type="button" data-copy="code2">Copy code</button>
+    </div>
+    <div class="code-wrap" id="code2" data-lang="css">
+      <pre class="gutter" aria-hidden="true"></pre>
+      <pre class="code"><code>/* ===== External stylesheet: styles.css ===== */
+
+/* Element selectors */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6fa;
+  color: #333333;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+h1 { margin: 0 0 8px; }
+h2 { color: navy; }      /* overridden by the internal h2 rule (same specificity, later position) */
+p  { color: blue; }      /* overridden by class, ID, internal-class and inline rules */
+
+/* Descendant selector: more specific than a plain p, so it styles the header paragraph */
+header p { color: #dbe6f5; margin: 0; }
+
+/* Structure */
+header {
+  background-color: #1e3a5f;
+  color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* ID selector */
+#page-title {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Class selector */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #d0d7e2;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.highlight {
+  color: green;
+  background-color: #fff3cd;
+  padding: 8px;
+}
+
+.note {
+  color: #4b5563;
+  font-style: italic;
+}
+
+/* ID selector: stronger than the class selector above */
+#unique,
+#inline-demo {
+  color: orange;
+  font-weight: bold;
+}</code></pre>
+    </div>
+
+    <nav class="pager" aria-label="Practical navigation">
+      <a class="btn btn-outline" href="practical3.html">&larr; Practical 3</a>
+      <a class="btn" href="index.html">Back to Home</a>
+      <a class="btn btn-outline" href="practical5.html">Practical 5 &rarr;</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">Gitansh Chopra &middot; Roll No. 2610998549 &middot; HTML Practical File</footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

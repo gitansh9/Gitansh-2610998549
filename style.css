@@ -1,0 +1,130 @@
+/* ===== Shared stylesheet for the HTML Practical File ===== */
+:root {
+  --navy: #1e3a5f;
+  --navy-dark: #14263f;
+  --gold: #c8962e;
+  --gold-light: #fbeccb;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+  --code-bg: #0f1b2d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container { width: 92%; max-width: 1040px; margin: 0 auto; }
+
+/* ---------- Top banner (homepage) ---------- */
+.banner { background: var(--navy); color: #fff; border-bottom: 4px solid var(--gold); }
+.banner .container { display: flex; align-items: center; gap: 18px; padding: 18px 0; }
+.banner img { width: 64px; height: 64px; flex-shrink: 0; }
+.college-name { font-size: 1.25rem; font-weight: 600; margin: 0; }
+.college-sub  { margin: 0; font-size: .9rem; color: #c9d6ea; }
+
+/* ---------- Homepage hero + student details ---------- */
+.hero { text-align: center; padding: 48px 0 28px; }
+.hero h1 { margin: 0 0 6px; font-size: 2.4rem; color: var(--navy); }
+.hero p  { margin: 0; color: var(--muted); }
+
+.student {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px;
+  background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--gold);
+  border-radius: 10px; padding: 18px 24px; margin: 0 auto 40px; max-width: 640px;
+}
+.student div { text-align: center; }
+.student .label { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.student .value { font-size: 1.15rem; font-weight: 600; color: var(--navy); }
+
+.section-title { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 16px; }
+
+/* ---------- Practical cards ---------- */
+.practical-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 0 56px; }
+.practical-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px 20px; text-decoration: none; color: inherit;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.practical-card:hover, .practical-card:focus-visible {
+  transform: translateY(-3px); box-shadow: 0 10px 22px rgba(30, 58, 95, .14); border-color: var(--gold);
+}
+.p-number {
+  flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--navy); color: #fff; font-weight: 700; font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.p-body { flex: 1; min-width: 0; }
+.p-title { display: block; font-weight: 600; color: var(--navy); line-height: 1.35; }
+.p-meta  { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.p-arrow { color: var(--gold); font-size: 1.4rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { text-align: center; padding: 20px 0; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+/* ---------- Practical pages ---------- */
+.topbar { background: var(--navy); color: #fff; border-bottom: 4px solid var(--gold); }
+.topbar .container { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; flex-wrap: wrap; }
+.topbar .who { font-size: .9rem; color: #c9d6ea; }
+
+.btn {
+  display: inline-block; padding: 9px 18px; border-radius: 6px; border: 0;
+  font: inherit; font-size: .92rem; font-weight: 600; text-decoration: none; cursor: pointer;
+  background: var(--gold); color: #fff; transition: background .2s, transform .15s;
+}
+.btn:hover { background: #a87a1f; transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--navy); border: 2px solid var(--navy); padding: 7px 16px; }
+.btn-outline:hover { background: var(--navy); color: #fff; }
+.btn-light { background: #fff; color: var(--navy); }
+.btn-light:hover { background: var(--gold-light); }
+
+.page-head { padding: 36px 0 8px; }
+.tag { display: inline-block; background: var(--gold-light); color: #8a6414; font-size: .8rem; font-weight: 700; padding: 3px 12px; border-radius: 20px; letter-spacing: .04em; }
+.page-head h1 { margin: 10px 0 0; font-size: 1.9rem; color: var(--navy); line-height: 1.25; }
+
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin: 20px 0; }
+.panel h2 { margin: 0 0 10px; font-size: 1.1rem; color: var(--navy); }
+.panel ul, .panel ol { margin: 0; padding-left: 22px; }
+.panel li { margin-bottom: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+
+.file-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 28px 0 8px; }
+.file-title h2 { margin: 0; font-size: 1.05rem; color: var(--navy); }
+.file-title code { background: #e8edf6; padding: 2px 8px; border-radius: 4px; }
+
+/* ---------- Code viewer ---------- */
+.code-wrap {
+  display: flex; background: var(--code-bg); border-radius: 10px; overflow: hidden;
+  border: 1px solid #22344f;
+}
+.code-wrap pre { margin: 0; font-family: Consolas, "Courier New", monospace; font-size: .86rem; line-height: 1.6; }
+.code-wrap .gutter { padding: 16px 12px; text-align: right; color: #5d7190; background: #0b1524; user-select: none; }
+.code-wrap .code { flex: 1; overflow-x: auto; padding: 16px; color: #e5ecf7; tab-size: 2; }
+.code-wrap code { font: inherit; }
+
+.tk-tag { color: #7fb4ff; }   /* HTML tags, CSS selectors */
+.tk-attr { color: #f4c06a; }  /* attributes, CSS properties */
+.tk-str { color: #a5e08b; }   /* strings */
+.tk-com { color: #7d8da6; font-style: italic; } /* comments */
+.tk-kw { color: #d6a0f5; }    /* keywords, at-rules */
+.tk-num { color: #ff9d85; }   /* numbers, colours */
+
+.pager { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 32px 0 48px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .practical-list { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.9rem; }
+  .banner .container { flex-direction: column; text-align: center; }
+  .page-head h1 { font-size: 1.5rem; }
+  .code-wrap pre { font-size: .78rem; }
+}
